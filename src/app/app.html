@@ -1,0 +1,95 @@
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container">
+    <span class="navbar-brand mb-0 h1">SSE vs Socket.io Demo</span>
+    <div class="d-flex align-items-center">
+      <div class="position-relative me-3">
+        <span class="fs-3">🔔</span>
+        <span *ngIf="notifications.length > 0" 
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          {{ notifications.length }}
+        </span>
+      </div>
+      <button class="btn btn-outline-light btn-sm" (click)="clearNotifications()">Clear</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Trigger Notification (Simulate "Other Tab")</h5>
+          <div class="input-group">
+            <input type="text" class="form-control" [(ngModel)]="testMessage" placeholder="Enter message...">
+            <button class="btn btn-primary" (click)="sendNotification()">Send to All</button>
+          </div>
+          <small class="text-muted">This sends a POST request to the backend, which then broadcasts via SSE and Socket.io.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- SSE Panel -->
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Server-Sent Events (SSE)</h5>
+          <button class="btn btn-sm" [ngClass]="sseActive ? 'btn-danger' : 'btn-success'" (click)="toggleSse()">
+            {{ sseActive ? 'Stop SSE' : 'Start SSE' }}
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="mb-2">
+            <span class="badge" [ngClass]="sseActive ? 'bg-success' : 'bg-secondary'">
+              {{ sseActive ? 'Connected' : 'Disconnected' }}
+            </span>
+            <small class="ms-2 text-muted">User ID: {{ userId }}</small>
+          </div>
+          <div class="notification-list border rounded p-2 bg-light" style="height: 300px; overflow-y: auto;">
+            <div *ngFor="let n of sseNotifications" class="alert alert-info py-2 mb-2">
+              <div class="d-flex justify-content-between">
+                <strong>{{ n.message }}</strong>
+                <small>{{ n.timestamp | date:'HH:mm:ss' }}</small>
+              </div>
+            </div>
+            <div *ngIf="sseNotifications.length === 0" class="text-center text-muted mt-5">
+              No SSE notifications yet.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Socket.io Panel -->
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Socket.io (WebSockets)</h5>
+          <button class="btn btn-sm" [ngClass]="socketActive ? 'btn-danger' : 'btn-success'" (click)="toggleSocket()">
+            {{ socketActive ? 'Stop Socket' : 'Start Socket' }}
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="mb-2">
+            <span class="badge" [ngClass]="socketActive ? 'bg-success' : 'bg-secondary'">
+              {{ socketActive ? 'Connected' : 'Disconnected' }}
+            </span>
+          </div>
+          <div class="notification-list border rounded p-2 bg-light" style="height: 300px; overflow-y: auto;">
+            <div *ngFor="let n of socketNotifications" class="alert alert-warning py-2 mb-2">
+              <div class="d-flex justify-content-between">
+                <strong>{{ n.message }}</strong>
+                <small>{{ n.timestamp | date:'HH:mm:ss' }}</small>
+              </div>
+            </div>
+            <div *ngIf="socketNotifications.length === 0" class="text-center text-muted mt-5">
+              No Socket.io notifications yet.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
