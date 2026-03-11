@@ -1,4 +1,6 @@
-# Compiled output
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# compiled output
 /dist
 /tmp
 /out-tsc
@@ -20,12 +22,15 @@ yarn-error.log
 
 # Visual Studio Code
 .vscode/*
-!.vscode/extensions.json
-!.vscode/launch.json
+!.vscode/settings.json
 !.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
 
 # Miscellaneous
-/.sass-cache
+/.angular/cache
+.sass-cache/
 /connect.lock
 /coverage
 /libpeerconnection.log
